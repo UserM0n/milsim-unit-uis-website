@@ -1,0 +1,545 @@
+/* =========================================================
+   UIS — чёрно-белый дизайн по наброску
+   Все цвета и толщины — в переменных. Чтобы сменить тему,
+   достаточно переопределить :root (см. proposal.css).
+   ========================================================= */
+
+:root {
+    --bg: #ffffff;
+    --ink: #000000;          /* основной цвет: текст, рамки, силуэты */
+    --muted: #444444;
+    --accent: #000000;       /* цвет при наведении */
+    --accent-ink: #ffffff;   /* текст на акценте */
+    --border: 3px;
+    --font-head: "Anton", "Impact", sans-serif;
+    --font-body: "Oswald", "Arial Narrow", sans-serif;
+    --decor-filter: none;    /* фильтр для силуэтов и эмблемы */
+}
+
+/* ---------- База ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+    /* ползунок справа (Firefox) */
+    scrollbar-color: var(--ink) var(--bg);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+}
+
+h2,
+h3 {
+    font-family: var(--font-head);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+}
+
+/* Текст для экранных читалок и поисковиков, но невидимый */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Ползунок справа (Chrome, Edge, Opera) ---------- */
+
+::-webkit-scrollbar {
+    width: 18px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+    border-left: var(--border) solid var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ink);
+    border-left: var(--border) solid var(--ink);
+}
+
+/* ---------- Кнопка-рамка (как в наброске) ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 184px;
+    padding: 4px 18px;
+    border: var(--border) solid var(--ink);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-head);
+    font-size: 30px;
+    line-height: 1.3;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    outline: none;
+}
+
+.btn-big {
+    margin-top: 12px;
+}
+
+/* ---------- Шапка ---------- */
+
+.site-header {
+    padding: 12px 24px 0;
+}
+
+.main-nav > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.main-nav > ul > li {
+    margin-top: 27px;           /* кнопки на уровне середины эмблемы */
+}
+
+.main-nav .logo {
+    margin-top: 0;
+}
+
+.logo img {
+    width: 130px;
+    filter: var(--decor-filter);
+    transition: transform 0.2s;
+}
+
+.logo a:hover img {
+    transform: scale(1.05);
+}
+
+/* ---------- Выпадающее меню языка ---------- */
+
+.lang {
+    position: relative;
+}
+
+.lang-toggle::after {          /* галочка-стрелка вниз */
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-right: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    transform: translateY(-4px) rotate(45deg);
+    transition: transform 0.2s;
+}
+
+.lang-toggle[aria-expanded="true"]::after {
+    transform: translateY(3px) rotate(-135deg);
+}
+
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.lang-menu[hidden] {
+    display: none;
+}
+
+.lang-menu .btn {
+    width: 100%;
+    justify-content: space-between;
+}
+
+.lang-menu .btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.flags {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.flags img {
+    width: 34px;
+    height: 22px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--ink);   /* тонкая рамка, чтобы белые полосы флага не сливались с фоном */
+}
+
+/* ---------- Карусель ---------- */
+
+.spotlight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 100px 24px 80px;
+}
+
+.spotlight-track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex: 1;
+    max-width: 1560px;
+}
+
+.tile {
+    flex: 0 1 430px;
+    aspect-ratio: 430 / 235;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: var(--border) solid var(--ink);
+    background: var(--bg);
+    text-decoration: none;
+    transition: transform 0.3s, flex-basis 0.3s;
+}
+
+.tile img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+    filter: var(--decor-filter);
+}
+
+.tile-full {
+    padding: 12px;
+}
+
+.tile-full img {
+    object-fit: cover;
+    filter: none;
+}
+
+.tile-title {
+    font-family: var(--font-head);
+    font-size: clamp(22px, 2.4vw, 46px);
+    line-height: 1;
+}
+
+.tile[hidden] {
+    display: none;
+}
+
+/* центральная плитка — крупнее */
+.tile.is-active {
+    flex-basis: 585px;
+    aspect-ratio: 585 / 320;
+}
+
+.tile:hover {
+    transform: translateY(-6px);
+}
+
+/* Стрелки < > — рисуем рамкой, без картинок */
+.arrow {
+    flex: none;
+    width: 90px;
+    height: 120px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.arrow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    border-left: 6px solid var(--ink);
+    border-bottom: 6px solid var(--ink);
+    transition: transform 0.2s;
+}
+
+.arrow-prev::before {
+    transform: translate(-30%, -50%) rotate(45deg);
+}
+
+.arrow-next::before {
+    transform: translate(-70%, -50%) rotate(-135deg);
+}
+
+.arrow-prev:hover::before {
+    transform: translate(-45%, -50%) rotate(45deg);
+}
+
+.arrow-next:hover::before {
+    transform: translate(-55%, -50%) rotate(-135deg);
+}
+
+/* ---------- Разделы ---------- */
+
+.panel {
+    max-width: 960px;
+    margin: 0 auto 56px;
+    padding: 28px 36px 36px;
+    border: var(--border) solid var(--ink);
+}
+
+.panel h2 {
+    margin: 0 0 16px;
+    font-size: 48px;
+}
+
+.panel h3 {
+    margin: 28px 0 8px;
+    font-size: 30px;
+}
+
+.lead {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.checklist {
+    list-style: none;
+    padding: 0;
+}
+
+.checklist li {
+    padding-left: 32px;
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.checklist li::before {        /* квадратик-маркер */
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 14px;
+    height: 14px;
+    border: var(--border) solid var(--ink);
+}
+
+/* ---------- Подвал со сценой ---------- */
+
+.site-footer {
+    margin-top: 80px;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    max-width: 1920px;
+    aspect-ratio: 1920 / 760;
+    overflow: hidden;
+}
+
+.scene img {
+    position: absolute;
+    filter: var(--decor-filter);
+}
+
+/* позиции взяты из наброска (в % от ширины 1920) */
+.jet-1 { left: 1.7%;  top: 4%;  width: 13.5%; }
+.jet-2 { left: 23.5%; top: 6%;  width: 23.2%; }
+.jet-3 { left: 6.2%;  top: 23%; width: 21.1%; }
+
+.soldiers { left: 0;     bottom: 0.6%; width: 22.3%; }
+.bradley  { left: 26%;   bottom: 0.6%; width: 24%; }
+
+.ground {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 62%;
+    height: 5px;
+    background: var(--ink);
+    border-radius: 0 3px 3px 0;
+}
+
+/* лёгкое «покачивание» самолётов */
+@media (prefers-reduced-motion: no-preference) {
+    .jet {
+        animation: fly 6s ease-in-out infinite alternate;
+    }
+    .jet-2 { animation-delay: -2s; }
+    .jet-3 { animation-delay: -4s; }
+}
+
+@keyframes fly {
+    from { translate: 0 0; }
+    to   { translate: 12px -8px; }
+}
+
+.footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 28px 12px 24px;
+}
+
+.copyright {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: clamp(22px, 2.2vw, 42px);
+}
+
+.community {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    font-family: var(--font-head);
+    font-size: clamp(28px, 3vw, 58px);
+}
+
+.community img {
+    width: 84px;
+    transition: transform 0.2s;
+}
+
+.community a:hover img {
+    transform: scale(1.1);
+}
+
+/* =========================================================
+   Адаптив: планшеты и телефоны
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .main-nav > ul {
+        flex-wrap: wrap;
+        gap: 16px 24px;
+    }
+
+    .main-nav .logo {
+        order: -1;              /* эмблема — первой строкой */
+        flex-basis: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .main-nav > ul > li {
+        margin-top: 0;
+    }
+
+    .btn {
+        min-width: 0;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        font-size: 16px;
+    }
+
+    .site-header {
+        padding: 12px 16px 0;
+    }
+
+    .main-nav > ul {
+        gap: 12px;
+    }
+
+    .btn {
+        font-size: 20px;
+        padding: 4px 12px;
+    }
+
+    .logo img {
+        width: 96px;
+    }
+
+    .spotlight {
+        padding: 56px 8px 48px;
+        gap: 4px;
+    }
+
+    /* на телефоне видна только центральная плитка */
+    .tile:not(.is-active) {
+        display: none;
+    }
+
+    .tile.is-active {
+        flex-basis: 100%;
+    }
+
+    .arrow {
+        width: 44px;
+        height: 80px;
+    }
+
+    .arrow::before {
+        width: 28px;
+        height: 28px;
+        border-width: 4px;
+    }
+
+    .panel {
+        margin: 0 16px 32px;
+        padding: 20px;
+    }
+
+    .panel h2 {
+        font-size: 36px;
+    }
+
+    .footer-bar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .community {
+        gap: 20px;
+    }
+
+    .community img {
+        width: 52px;
+    }
+}

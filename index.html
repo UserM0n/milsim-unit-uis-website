@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>United Intermarium Security [UIS]</title>
+    <meta name="description" content="United Intermarium Security — a private military company milsim unit based in Northeastern Europe.">
+    <link rel="icon" href="img/icons/UIS.png">
+
+    <!-- Шрифты: Anton — заголовки и кнопки, Oswald — обычный текст -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- ===== ШАПКА: меню по бокам от эмблемы ===== -->
+    <header class="site-header">
+        <h1 class="visually-hidden">United Intermarium Security [UIS]</h1>
+
+        <nav class="main-nav" aria-label="Main">
+            <ul>
+                <li><a class="btn" href="#recruitment">Recruitment</a></li>
+                <li><a class="btn" href="#roster">Roster</a></li>
+                <li class="logo">
+                    <a href="#top" aria-label="UIS — back to top">
+                        <img src="img/icons/UIS.png" alt="UIS emblem">
+                    </a>
+                </li>
+                <li><a class="btn" href="#about">About Us</a></li>
+                <li class="lang">
+                    <button class="btn lang-toggle" type="button" aria-expanded="false" aria-controls="lang-menu">
+                        Language
+                    </button>
+                    <ul class="lang-menu" id="lang-menu" hidden>
+                        <li>
+                            <button class="btn" type="button" data-lang="en">
+                                EN
+                                <span class="flags">
+                                    <img src="img/flags/us.png" alt="">
+                                    /
+                                    <img src="img/flags/gb.png" alt="">
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="btn" type="button" data-lang="ru">
+                                RU
+                                <span class="flags"><img src="img/flags/ru.png" alt=""></span>
+                            </button>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+
+        <!-- ===== КАРУСЕЛЬ: центральная плитка крупнее боковых ===== -->
+        <section class="spotlight" aria-label="Featured">
+            <button class="arrow arrow-prev" type="button" aria-label="Previous"></button>
+
+            <div class="spotlight-track">
+                <a class="tile" href="#media">
+                    <img src="img/icons/multimedia.png" alt="">
+                    <span class="tile-title">Multimedia</span>
+                </a>
+                <a class="tile" href="#operations">
+                    <img src="img/games/arma-3.png" alt="Arma 3">
+                    <span class="tile-title">Builds &amp; games</span>
+                </a>
+                <a class="tile tile-full" href="#operations">
+                    <img src="img/games/project-milsim.png" alt="Project Milsim">
+                </a>
+            </div>
+
+            <button class="arrow arrow-next" type="button" aria-label="Next"></button>
+        </section>
+
+        <!-- ===== РАЗДЕЛЫ ===== -->
+        <section id="about" class="panel">
+            <h2>About Us</h2>
+            <p class="lead">A private military company based in Northeastern Europe, specializing in disciplined
+                teamwork, professionalism, and hardcore, realistic PvP/PvE games.</p>
+            <p>United Intermarium Security is a northeastern European private military company founded by
+                players from Northern and Eastern Europe, united by discipline, coordination, and realism.</p>
+            <p>The unit operates as a structured PMC, emphasizing teamwork, a clear chain of command, and
+                consistent standards over numbers or casual play.</p>
+        </section>
+
+        <section id="operations" class="panel">
+            <h2>Operations</h2>
+            <p>Our core activities include hardcore and realistic PvP and PvE operations, joint events with
+                other communities, and internally developed scenarios designed to test both individual skills
+                and group cohesion.</p>
+            <ul class="checklist">
+                <li>Arma — main platform</li>
+                <li>Project Zomboid — custom scenarios</li>
+                <li>Other milsim games — joint events</li>
+            </ul>
+        </section>
+
+        <section id="media" class="panel">
+            <h2>Multimedia</h2>
+            <p>Screenshots and videos from our operations. Coming soon.</p>
+            <!-- сюда пойдёт галерея из img/gallery/ -->
+        </section>
+
+        <section id="roster" class="panel">
+            <h2>Roster</h2>
+            <p>Coming soon.</p>
+            <!-- Карточка бойца (шаблон):
+            <article class="card">
+                <img src="img/roster/callsign.png" alt="Callsign">
+                <h3>Callsign</h3>
+                <p>Rank · Role</p>
+            </article>
+            -->
+        </section>
+
+        <section id="recruitment" class="panel">
+            <h2>Recruitment</h2>
+            <p>United Intermarium Security is not a role-playing faction or a casual gaming group. We are a
+                division — a community created for players who value realism, structure, responsibility,
+                teamwork, and long-term development in a serious PMC environment.</p>
+
+            <h3>Requirements</h3>
+            <!-- TODO: поправь под реальные требования юнита -->
+            <ul class="checklist">
+                <li>Regular activity — inactive members are removed</li>
+                <li>Working microphone</li>
+                <li>English or Russian for team communication</li>
+                <li>Discipline and respect for the chain of command</li>
+            </ul>
+
+            <p>Working languages are English and Russian. Other languages are welcome for informal
+                communication.</p>
+
+            <!-- TODO: вставь ссылку-приглашение в Discord -->
+            <a class="btn btn-big" href="#">Join us on Discord</a>
+        </section>
+    </main>
+
+    <!-- ===== ПОДВАЛ: сцена с техникой ===== -->
+    <footer class="site-footer">
+        <div class="scene" aria-hidden="true">
+            <img class="jet jet-1" src="img/decor/f-16.png" alt="">
+            <img class="jet jet-2" src="img/decor/f-16.png" alt="">
+            <img class="jet jet-3" src="img/decor/f-16.png" alt="">
+            <img class="soldiers" src="img/decor/soldiers.png" alt="">
+            <img class="bradley" src="img/decor/bradley.png" alt="">
+            <div class="ground"></div>
+        </div>
+
+        <div class="footer-bar">
+            <p class="copyright">&copy; 2026 United Intermarium Security</p>
+
+            <div class="community">
+                <span>community:</span>
+                <!-- TODO: свои ссылки -->
+                <a href="#" aria-label="TikTok"><img src="img/icons/tiktok.png" alt=""></a>
+                <a href="#" aria-label="Discord"><img src="img/icons/discord.png" alt=""></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

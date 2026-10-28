@@ -1,0 +1,191 @@
+/* =========================================================
+   UIS — тема сайта (подключается ПОСЛЕ style.css)
+   style.css  — раскладка и базовые стили
+   theme.css  — цвета и оформление в стиле эмблемы
+   Почти всё меняется переменными в :root.
+   ========================================================= */
+
+:root {
+    --bg: #12110d;           /* почти чёрный с тёплым оттенком */
+    --panel: #1a1813;        /* фон блоков */
+    --ink: #d8d2bf;          /* «костяной» светлый — текст и рамки */
+    --muted: #8f8a76;
+    --olive: #68674d;        /* олива вудланда */
+    --brown: #5b411b;        /* рамка щита */
+    --accent: #672222;       /* бордовый с креста и букв */
+    --accent-ink: #f1ebdb;
+    --border: 2px;
+    /* силуэты и чёрные логотипы → светлые оливковые */
+    --decor-filter: invert(86%) sepia(12%) saturate(380%) hue-rotate(10deg) brightness(0.92);
+}
+
+body {
+    /* едва заметная сетка, как на тактической карте */
+    background-image:
+        linear-gradient(rgba(104, 103, 77, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(104, 103, 77, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* цветная эмблема без фильтра */
+.logo img {
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
+}
+
+/* ---------- Шапка: полоса-«нашивка» ---------- */
+
+.site-header {
+    border-bottom: 1px solid var(--brown);
+    padding-bottom: 16px;
+    background: linear-gradient(180deg, #1c1a14, transparent);
+}
+
+.btn {
+    background: transparent;
+    border-color: var(--olive);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 24px;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.lang-menu .btn {
+    background: var(--panel);
+}
+
+.lang-menu .btn[aria-pressed="true"] {
+    background: var(--olive);
+    color: var(--accent-ink);
+    border-color: var(--olive);
+}
+
+/* ---------- Карусель ---------- */
+
+.tile {
+    background: var(--panel);
+    border-color: var(--brown);
+    color: var(--ink);
+}
+
+.tile.is-active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 6px rgba(103, 34, 34, 0.25), 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.tile-title {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* в боковых плитках подпись чуть меньше, чтобы не переносилась */
+.tile:not(.is-active) .tile-title {
+    font-size: clamp(18px, 1.8vw, 34px);
+}
+
+.arrow::before {
+    border-color: var(--olive);
+}
+
+.arrow:hover::before {
+    border-color: var(--accent);
+}
+
+/* ---------- Разделы: «уголки» вместо полной рамки ---------- */
+
+.panel {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid rgba(91, 65, 27, 0.6);
+}
+
+.panel::before,
+.panel::after {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--accent);
+}
+
+.panel::before {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.panel::after {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+}
+
+.panel h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.panel h2::before {          /* номер раздела как в приказах: // */
+    content: "// ";
+    color: var(--accent);
+}
+
+.panel p {
+    color: #bfb9a5;
+}
+
+.lead {
+    color: var(--ink) !important;
+    border-left: 3px solid var(--olive);
+    padding-left: 16px;
+}
+
+.checklist li::before {
+    border-color: var(--olive);
+    background: var(--olive);
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+    background: linear-gradient(180deg, transparent 0%, #0c0b08 100%);
+}
+
+.ground {
+    background: var(--brown);
+}
+
+.footer-bar {
+    border-top: 1px solid var(--brown);
+}
+
+.copyright {
+    color: var(--muted);
+}
+
+/* ---------- Ползунок ---------- */
+
+html {
+    scrollbar-color: var(--accent) var(--bg);
+}
+
+::-webkit-scrollbar-track {
+    border-left-color: var(--brown);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-left-color: var(--accent);
+}
+
+/* силуэты в подвале приглушаем, чтобы не спорили с текстом */
+.scene img {
+    filter: var(--decor-filter) brightness(0.55);
+}
