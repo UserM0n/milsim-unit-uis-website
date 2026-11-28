@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedia — United Intermarium Security [UIS]</title>
+    <meta name="description" content="Videos from United Intermarium Security operations.">
+    <link rel="icon" href="img/icons/UIS.png">
+
+    <!-- Шрифты: Anton — заголовки и кнопки, Oswald — обычный текст -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <!-- ===== ШАПКА: меню по бокам от эмблемы ===== -->
+    <header class="site-header">
+        <h1 class="visually-hidden">United Intermarium Security [UIS]</h1>
+
+        <nav class="main-nav" aria-label="Main">
+            <ul>
+                <li><a class="btn" href="index.html#recruitment">Recruitment</a></li>
+                <li><a class="btn" href="index.html#roster">Roster</a></li>
+                <li class="logo">
+                    <a href="index.html" aria-label="UIS — home page">
+                        <img src="img/icons/UIS.png" alt="UIS emblem">
+                    </a>
+                </li>
+                <li><a class="btn" href="index.html#about">About Us</a></li>
+                <li class="lang">
+                    <button class="btn lang-toggle" type="button" aria-expanded="false" aria-controls="lang-menu">
+                        Language
+                    </button>
+                    <ul class="lang-menu" id="lang-menu" hidden>
+                        <li>
+                            <button class="btn" type="button" data-lang="en">
+                                EN
+                                <span class="flags">
+                                    <img src="img/flags/us.png" alt="">
+                                    /
+                                    <img src="img/flags/gb.png" alt="">
+                                </span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="btn" type="button" data-lang="ru">
+                                RU
+                                <span class="flags"><img src="img/flags/ru.png" alt=""></span>
+                            </button>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="panel panel-wide" id="media">
+            <a class="back-link" href="index.html">&larr; Back to main page</a>
+            <h2>Multimedia</h2>
+            <p>Footage from United Intermarium Security operations.</p>
+            <!-- Все видео из data/media.json -->
+            <div class="media-grid" id="media-list">
+                <p class="roster-note">Loading videos…</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== ПОДВАЛ: сцена с техникой ===== -->
+    <footer class="site-footer">
+        <div class="scene" aria-hidden="true">
+            <img class="jet jet-1" src="img/decor/f-16.png" alt="">
+            <img class="jet jet-2" src="img/decor/f-16.png" alt="">
+            <img class="jet jet-3" src="img/decor/f-16.png" alt="">
+            <img class="soldiers" src="img/decor/soldiers.png" alt="">
+            <img class="bradley" src="img/decor/bradley.png" alt="">
+            <div class="ground"></div>
+        </div>
+
+        <div class="footer-bar">
+            <p class="copyright">&copy; 2026 United Intermarium Security</p>
+
+            <div class="community">
+                <span>community:</span>
+                <!-- TODO: свои ссылки -->
+                <!-- <a href="#" aria-label="TikTok"><img src="img/icons/tiktok.png" alt=""></a> -->
+                <a href="https://discord.gg/ppRBH6KUa4" aria-label="Discord"><img src="img/icons/discord.png" alt=""></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плеер-лайтбокс: открывается по клику на видео -->
+    <dialog class="lightbox" id="video-lightbox" aria-label="Video player">
+        <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+        <div class="lightbox-frame"></div>
+    </dialog>
+
+</body>
+</html>

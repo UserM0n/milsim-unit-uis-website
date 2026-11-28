@@ -88,14 +88,6 @@ body {
     font-size: clamp(18px, 1.8vw, 34px);
 }
 
-.arrow::before {
-    border-color: var(--olive);
-}
-
-.arrow:hover::before {
-    border-color: var(--accent);
-}
-
 /* ---------- Разделы: «уголки» вместо полной рамки ---------- */
 
 .panel {
@@ -188,4 +180,98 @@ html {
 /* силуэты в подвале приглушаем, чтобы не спорили с текстом */
 .scene img {
     filter: var(--decor-filter) brightness(0.55);
+}
+
+/* ---------- Карточки состава ---------- */
+
+.card {
+    background: #15130f;
+    border-color: rgba(91, 65, 27, 0.7);
+    border-left-color: var(--olive);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.card-insignia {
+    opacity: 0.85;
+}
+
+.card-meta dd {
+    color: var(--ink);
+}
+
+.tags li {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* ---------- Карточки видео и плеер ---------- */
+
+.video-card {
+    background: #15130f;
+    border-color: rgba(91, 65, 27, 0.7);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.video-card:hover,
+.video-card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    outline: none;
+}
+
+.video-thumb img {
+    filter: saturate(0.75) brightness(0.85);
+}
+
+.video-card:hover .video-thumb img {
+    filter: none;
+}
+
+.video-play {
+    color: var(--accent-ink);
+    border-color: var(--olive);
+}
+
+.video-card:hover .video-play {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.lightbox {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 6px rgba(103, 34, 34, 0.25), 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.lightbox-close {
+    background: var(--panel);
+    border-color: var(--olive);
+}
+
+.lightbox-close:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.back-link:hover {
+    color: var(--accent-ink);
+}
+
+/* ---------- Карусель: подсказки и наведение ---------- */
+
+.tile.is-left:hover,
+.tile.is-right:hover {
+    border-color: var(--olive);
+}
+
+.tile.is-active:hover {
+    box-shadow: 0 0 0 8px rgba(103, 34, 34, 0.4), 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.video-author {
+    color: #b5b08f;   /* светлая олива — читается на тёмном фоне */
 }

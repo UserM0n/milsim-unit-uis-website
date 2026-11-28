@@ -1,0 +1,27 @@
+{
+    "_help": "Видео для раздела Multimedia. В \"youtube\" можно вставить ссылку целиком (youtu.be/..., youtube.com/watch?v=...) или только ID. Ролик должен быть Public или Unlisted (Private на сайте не играет). \"thumbnail\" — своя картинка-превью, необязательно (по умолчанию берётся кадр с YouTube). \"author\" — автор ролика, если запись не твоя (позывной бойца или название другого юнита); пусто — не показывается. Новые видео добавляй в начало списка.",
+
+    "videos": [
+        {
+            "youtube": "",
+            "title": "Operation name",
+            "author": "",
+            "date": "2026-11",
+            "description": "Short description of the operation."
+        },
+        {
+            "youtube": "https://youtu.be/pMMm6Jr9jdI?si=rlN0YBzUCs8enBeZ",
+            "title": "[Promo Video for Unit] North 2026 | Part 1",
+            "author": "",
+            "date": "2026-11-27",
+            "description": "Promo Video"
+        },
+        {
+            "youtube": "https://www.youtube.com/watch?v=9jEAQurbk9E&t=220s",
+            "title": "War Criminals in Takistan | ArmA 3",
+            "author": "Dmitry",
+            "date": "2026-02-11",
+            "description": "Our content maker"
+        }
+    ]
+}

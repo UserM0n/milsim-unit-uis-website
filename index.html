@@ -49,7 +49,7 @@
                         </li>
                         <li>
                             <button class="btn" type="button" data-lang="ru">
-                                RU
+                                RU (soon)
                                 <span class="flags"><img src="img/flags/ru.png" alt=""></span>
                             </button>
                         </li>
@@ -63,10 +63,8 @@
 
         <!-- ===== КАРУСЕЛЬ: центральная плитка крупнее боковых ===== -->
         <section class="spotlight" aria-label="Featured">
-            <button class="arrow arrow-prev" type="button" aria-label="Previous"></button>
-
             <div class="spotlight-track">
-                <a class="tile" href="#media">
+                <a class="tile" href="media.html">
                     <img src="img/icons/multimedia.png" alt="">
                     <span class="tile-title">Multimedia</span>
                 </a>
@@ -79,7 +77,6 @@
                 </a>
             </div>
 
-            <button class="arrow arrow-next" type="button" aria-label="Next"></button>
         </section>
 
         <!-- ===== РАЗДЕЛЫ ===== -->
@@ -107,20 +104,20 @@
 
         <section id="media" class="panel">
             <h2>Multimedia</h2>
-            <p>Screenshots and videos from our operations. Coming soon.</p>
-            <!-- сюда пойдёт галерея из img/gallery/ -->
+            <p>Latest footage from our operations.</p>
+            <!-- Тизер: 3 последних видео из data/media.json. Все видео — на media.html -->
+            <div class="media-grid" id="media-list" data-limit="3">
+                <p class="roster-note">Loading videos…</p>
+            </div>
+            <a class="btn btn-big" href="media.html">All videos &rarr;</a>
         </section>
 
         <section id="roster" class="panel">
             <h2>Roster</h2>
-            <p>Coming soon.</p>
-            <!-- Карточка бойца (шаблон):
-            <article class="card">
-                <img src="img/roster/callsign.png" alt="Callsign">
-                <h3>Callsign</h3>
-                <p>Rank · Role</p>
-            </article>
-            -->
+            <!-- Карточки рисуются автоматически из data/roster.json (см. js/main.js) -->
+            <div class="roster" id="roster-list">
+                <p class="roster-note">Loading roster…</p>
+            </div>
         </section>
 
         <section id="recruitment" class="panel">
@@ -167,6 +164,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- Плеер-лайтбокс: открывается по клику на видео -->
+    <dialog class="lightbox" id="video-lightbox" aria-label="Video player">
+        <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+        <div class="lightbox-frame"></div>
+    </dialog>
 
 </body>
 </html>

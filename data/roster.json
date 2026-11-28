@@ -1,0 +1,78 @@
+{
+    "_help": "Состав юнита. Порядок карточек = порядок в списке members. Пустая строка \"\" показывается на сайте как «—».",
+
+    "specializationColors": {
+        "Rifleman": "#5fa85a",
+        "Machine Gunner": "#e08a3c",
+        "AT Specialist": "#d9b44a",
+        "Grenadier": "#e08a3c",
+        "Medic": "#e05a6a",
+        "Crew": "#cc67ff"
+    },
+
+    "members": [
+        {
+            "callsign": "Whiskey",
+            "code": "OF-2",
+            "rank": "Captain",
+            "position": "Leader",
+            "specializations": ["Machine Gunner", "AT Specialist"],
+            "status": "",
+            "awards": []
+        },
+        {
+            "callsign": "Reaper",
+            "code": "OR-5",
+            "rank": "Sergeant",
+            "position": "",
+            "specializations": [],
+            "status": "",
+            "awards": []
+        },
+        {
+            "callsign": "Tungus",
+            "code": "OR-5",
+            "rank": "Sergeant",
+            "position": "",
+            "specializations": ["Medic", "Grenadier"],
+            "status": "",
+            "awards": []
+        },
+        {
+            "callsign": "Judge",
+            "code": "OR-2",
+            "rank": "Specialist",
+            "position": "",
+            "specializations": ["Machine Gunner"],
+            "status": "",
+            "awards": []
+        },
+        {
+            "callsign": "Batman",
+            "code": "OR-1",
+            "rank": "Private E-I",
+            "position": "",
+            "specializations": ["Rifleman"],
+            "status": "",
+            "awards": []
+        },
+        {
+            "callsign": "Orest",
+            "code": "OR-1",
+            "rank": "Private E-I",
+            "position": "",
+            "specializations": ["Rifleman"],
+            "status": "",
+            "awards": []
+        },
+        {
+            "callsign": "Mika",
+            "code": "OR-0",
+            "rank": "Recruit",
+            "position": "",
+            "specializations": ["Crew", "Medic"],
+            "status": "",
+            "awards": []
+        }
+    ]
+}
